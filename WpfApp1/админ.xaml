@@ -1,0 +1,54 @@
+﻿<Window x:Class="WpfApp1.админ"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="просмотр врачей и пациентов" Height="560" Width="920"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#00A0E3">
+            <Grid Margin="18,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Canvas Width="30" Height="30" Margin="0,0,10,0">
+                        <Ellipse Width="30" Height="30" Fill="White"/>
+                        <Path Data="M 11,6 L 19,6 L 19,11 L 24,11 L 24,19 L 19,19 L 19,24 L 11,24 L 11,19 L 6,19 L 6,11 L 11,11 Z" Fill="#4CAF50"/>
+                    </Canvas>
+                    <TextBlock Text="Поликлиника — Просмотр информации" Foreground="White" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Content="Выйти" Style="{StaticResource КнопкаВыход}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Выйти_Click"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="18,12,18,6">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+            <TextBox x:Name="txtПоиск" Width="320" TextChanged="txtПоиск_TextChanged"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="2" Header="Врачи" Margin="18,6,18,6" BorderBrush="#00A0E3">
+            <DataGrid x:Name="dgВрачи" Margin="4">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding Фио}" Width="2*"/>
+                    <DataGridTextColumn Header="Специальность" Binding="{Binding Специальность}" Width="140"/>
+                    <DataGridTextColumn Header="Кабинет" Binding="{Binding Кабинет}" Width="80"/>
+                    <DataGridTextColumn Header="График" Binding="{Binding График}" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3" Header="Пациенты" Margin="18,6,18,16" BorderBrush="#00A0E3">
+            <DataGrid x:Name="dgПациенты" Margin="4">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding Фио}" Width="2*"/>
+                    <DataGridTextColumn Header="Дата рождения" Binding="{Binding ДатаРождения}" Width="120"/>
+                    <DataGridTextColumn Header="Полис" Binding="{Binding Полис}" Width="170"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Телефон}" Width="140"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Window>
